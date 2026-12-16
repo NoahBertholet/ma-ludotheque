@@ -16,26 +16,32 @@ export default async function GamePage({ params }: GamePageProps) {
   const id = Number((await params).id)
   if (!Number.isInteger(id)) notFound()
 
-  const [Game] = await db.select().from(games).where(eq(games.id, id))
-  if (!Game) notFound()
+  const [game] = await db.select().from(games).where(eq(games.id, id))
+  if (!game) notFound()
 
   return (
     <article>
-      <h1 className="text-2xl font-bold">{Game.name}</h1>
+      <h1 className="text-2xl font-bold">{game.name}</h1>
       <GameMeta
-        publisher={Game.publisher}
-        maxPlayers={Game.maxPlayers}
-        createdAt={Game.createdAt}
+        publisher={game.publisher}
+        maxPlayers={game.maxPlayers}
+        duration={game.duration}
       />
-      <p className="mt-4 whitespace-pre-line">{Game.rules}</p>
+      <p className="text-sm text-slate-500">
+        Ajouté le{' '}
+        <time dateTime={game.createdAt.toISOString()}>
+          {game.createdAt.toLocaleDateString('fr-BE')}
+        </time>
+      </p>
+      <p className="mt-4 whitespace-pre-line">{game.rules}</p>
       <div className="mt-6 flex gap-3">
         <Link
-          href={`/Games/${Game.id}/edit`}
+          href={`/jeux/${game.id}/edit`}
           className="rounded border border-slate-300 px-4 py-2 hover:bg-slate-100"
         >
           Modifier
         </Link>
-        <form action={deleteGame.bind(null, Game.id)}>
+        <form action={deleteGame.bind(null, game.id)}>
           <button
             type="submit"
             className="rounded bg-red-600 px-4 py-2 text-white hover:bg-red-500"

@@ -1,20 +1,17 @@
 type GameMetaProps = {
   publisher: string
-  maxPlayers: Number
-  createdAt: Date
+  maxPlayers: number
+  duration: number
 }
 
 export default function GameMeta({
   publisher,
   maxPlayers,
-  createdAt,
+  duration,
 }: GameMetaProps) {
   return (
     <p className="text-sm text-slate-500">
-      {publisher} · ajouté le{' '}
-      <time dateTime={createdAt.toISOString()}>
-        {createdAt.toLocaleDateString('fr-BE')}
-      </time>
+      {publisher} · {maxPlayers} joueurs max · {duration} min
     </p>
   )
 }

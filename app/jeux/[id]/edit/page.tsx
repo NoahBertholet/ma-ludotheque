@@ -20,7 +20,7 @@ export default async function EditGamePage({ params }: EditGamePageProps) {
 
   return (
     <>
-      <h1 className="mb-6 text-2xl font-bold">Modifier le game</h1>
+      <h1 className="mb-6 text-2xl font-bold">Modifier le jeu</h1>
       <GameForm
         action={updateGame.bind(null, game.id)}
         submitLabel="Enregistrer"

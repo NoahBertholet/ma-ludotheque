@@ -5,7 +5,6 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { db } from '@/db'
 import { games } from '@/db/schema'
-import { duration } from 'drizzle-orm/gel-core'
 
 function readGameForm(formData: FormData) {
   return {
@@ -28,8 +27,8 @@ export async function updateGame(id: number, formData: FormData) {
   await db.update(games).set(readGameForm(formData)).where(eq(games.id, id))
 
   revalidatePath('/')
-  revalidatePath(`/games/${id}`)
-  redirect(`/games/${id}`)
+  revalidatePath(`/jeux/${id}`)
+  redirect(`/jeux/${id}`)
 }
 
 export async function deleteGame(id: number) {

@@ -1,43 +1,49 @@
 type GameFormProps = {
   action: (formData: FormData) => Promise<void>
   submitLabel: string
-  game?: { name: string; publisher: string; maxPlayers: number; rules: string }
+  game?: {
+    name: string
+    publisher: string
+    maxPlayers: number
+    duration: number
+    rules: string
+  }
 }
 
 export default function GameForm({ action, submitLabel, game }: GameFormProps) {
   return (
     <form action={action} className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <label htmlFor="title" className="font-medium">
-          Titre
+        <label htmlFor="name" className="font-medium">
+          Nom
         </label>
         <input
-          id="title"
-          name="title"
+          id="name"
+          name="name"
           defaultValue={game?.name}
           required
           className="rounded border border-slate-300 px-3 py-2"
         />
       </div>
       <div className="flex flex-col gap-1">
-        <label htmlFor="director" className="font-medium">
-          Réalisateur
+        <label htmlFor="publisher" className="font-medium">
+          Éditeur
         </label>
         <input
-          id="director"
-          name="director"
+          id="publisher"
+          name="publisher"
           defaultValue={game?.publisher}
           required
           className="rounded border border-slate-300 px-3 py-2"
         />
       </div>
       <div className="flex flex-col gap-1">
-        <label htmlFor="year" className="font-medium">
-          Année de sortie
+        <label htmlFor="maxPlayers" className="font-medium">
+          Joueurs maximum
         </label>
         <input
-          id="year"
-          name="year"
+          id="maxPlayers"
+          name="maxPlayers"
           type="number"
           defaultValue={game?.maxPlayers}
           required
@@ -45,12 +51,25 @@ export default function GameForm({ action, submitLabel, game }: GameFormProps) {
         />
       </div>
       <div className="flex flex-col gap-1">
-        <label htmlFor="review" className="font-medium">
-          Avis
+        <label htmlFor="duration" className="font-medium">
+          Durée (minutes)
+        </label>
+        <input
+          id="duration"
+          name="duration"
+          type="number"
+          defaultValue={game?.duration}
+          required
+          className="rounded border border-slate-300 px-3 py-2"
+        />
+      </div>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="rules" className="font-medium">
+          Règles en bref
         </label>
         <textarea
-          id="review"
-          name="review"
+          id="rules"
+          name="rules"
           rows={5}
           defaultValue={game?.rules}
           required

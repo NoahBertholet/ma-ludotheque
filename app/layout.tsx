@@ -3,8 +3,8 @@ import Link from 'next/link'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Ma ludothèque',
-  description: 'Liste personnelle des games joués',
+  title: 'Ma Ludothèque',
+  description: 'Collection personnelle de jeux de société',
 }
 
 export default function RootLayout({
@@ -18,8 +18,8 @@ export default function RootLayout({
             <Link href="/" className="font-semibold">
               Accueil
             </Link>
-            <Link href="/games/new" className="hover:underline">
-              Ajouter un game
+            <Link href="/jeux/new" className="hover:underline">
+              Ajouter un jeu
             </Link>
           </nav>
         </header>
