@@ -3,8 +3,8 @@ import Link from 'next/link'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Application',
-  description: 'Application Next.js + Drizzle',
+  title: 'Ma ludothèque',
+  description: 'Liste personnelle des games joués',
 }
 
 export default function RootLayout({
@@ -17,6 +17,9 @@ export default function RootLayout({
           <nav className="mx-auto flex max-w-3xl gap-4 p-4">
             <Link href="/" className="font-semibold">
               Accueil
+            </Link>
+            <Link href="/games/new" className="hover:underline">
+              Ajouter un game
             </Link>
           </nav>
         </header>
